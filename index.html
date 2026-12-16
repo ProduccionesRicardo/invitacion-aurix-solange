@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Promoción 2026 AURIX - Solange Espinoza Córdova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-oscuro: #0b1d48;
+            --azul-rey: #163a8a;
+            --azul-claro: #e8effc;
+            --dorado: #d4af37;
+            --dorado-brillo: #f6e28a;
+            --blanco: #ffffff;
+            --texto: #14213d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #091636 0%, #15347a 55%, #0c1f4d 100%);
+            color: var(--texto);
+            min-height: 100vh;
+            padding: 28px 14px 60px;
+        }
+
+        .contenedor-general {
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* Indicador superior de scroll para abrir el sobre */
+        .guia-scroll {
+            text-align: center;
+            color: var(--dorado-brillo);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        /* Escena del sobre */
+        .escena-sobre {
+            position: relative;
+            width: 100%;
+            height: 330px;
+            margin-bottom: 24px;
+            perspective: 1400px;
+        }
+
+        .cuerpo-sobre {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, var(--azul-rey) 0%, var(--azul-oscuro) 100%);
+            border: 2px solid var(--dorado);
+            border-radius: 18px;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+            overflow: visible;
+        }
+
+        /* Hoja interior que asoma al abrir el sobre */
+        .hoja-interior {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            top: 26px;
+            height: 250px;
+            background: var(--blanco);
+            border: 1.5px solid var(--dorado);
+            border-radius: 12px;
+            padding: 18px 14px;
+            text-align: center;
+            z-index: 2;
+            transform: translateY(var(--hoja-y, 0px));
+            transition: transform 0.08s linear;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .hoja-interior .mini-ie {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--azul-rey);
+            letter-spacing: 1px;
+        }
+
+        .hoja-interior .mini-promo {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--dorado);
+            margin-top: 4px;
+        }
+
+        .hoja-interior .mini-nombre {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.1rem;
+            color: var(--azul-oscuro);
+            margin-top: 6px;
+            line-height: 1.1;
+        }
+
+        /* Solapa superior que gira al hacer scroll */
+        .solapa-superior {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 175px;
+            transform-origin: top center;
+            transform: rotateX(var(--angulo-solapa, 0deg));
+            transform-style: preserve-3d;
+            z-index: 5;
+            transition: transform 0.08s linear;
+        }
+
+        .solapa-triangulo {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #1d49ad 0%, var(--azul-oscuro) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top: 2px solid var(--dorado);
+            position: relative;
+        }
+
+        .sello-dorado {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%) scale(var(--escala-sello, 1));
+            opacity: var(--opacidad-sello, 1);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--dorado-brillo), var(--dorado) 70%, #9c7a16 100%);
+            border: 2px solid #fff6c2;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 0.72rem;
+            color: var(--azul-oscuro);
+            letter-spacing: 0.5px;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        /* Frentes inferiores del sobre */
+        .frente-izquierdo {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #14357d 0%, #0d2254 100%);
+            clip-path: polygon(0 0, 54% 52%, 0 100%);
+            border-radius: 18px 0 0 18px;
+            z-index: 3;
+        }
+
+        .frente-derecho {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #14357d 0%, #0d2254 100%);
+            clip-path: polygon(100% 0, 46% 52%, 100% 100%);
+            border-radius: 0 18px 18px 0;
+            z-index: 3;
+        }
+
+        .frente-inferior {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, var(--azul-oscuro) 0%, #194199 100%);
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            border-radius: 0 0 18px 18px;
+            border-bottom: 2px solid var(--dorado);
+            z-index: 4;
+        }
+
+        /* Tarjeta principal desplegada */
+        .tarjeta-invitacion {
+            background: var(--blanco);
+            border-radius: 22px;
+            border: 3px solid var(--dorado);
+            padding: 32px 22px;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+            opacity: var(--opacidad-tarjeta, 0.35);
+            transform: translateY(var(--desplazamiento-tarjeta, 28px));
+            transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+        }
+
+        .etiqueta-ie {
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: var(--azul-rey);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nombre-ie {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-top: 4px;
+        }
+
+        .lugar-ie {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--azul-rey);
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .grado-texto {
+            font-size: 0.9rem;
+            color: #364566;
+            margin-bottom: 14px;
+        }
+
+        .cinta-promo {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey), var(--azul-oscuro));
+            color: var(--dorado-brillo);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 1.5px solid var(--dorado);
+            margin-bottom: 8px;
+        }
+
+        .lema-promo {
+            font-size: 0.86rem;
+            font-style: italic;
+            color: var(--azul-rey);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .galeria-fotos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .foto-marco {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--dorado);
+            background: var(--azul-claro);
+            aspect-ratio: 3 / 4;
+        }
+
+        .foto-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .titulo-inv {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--azul-rey);
+            line-height: 1.1;
+        }
+
+        .familia-texto {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--azul-oscuro);
+            margin: 6px 0 10px;
+        }
+
+        .parrafada {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #2f3d5c;
+            max-width: 470px;
+            margin: 0 auto 14px;
+        }
+
+        .nombre-graduada {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.3rem;
+            color: var(--azul-oscuro);
+            line-height: 1.1;
+            margin: 8px 0 22px;
+            text-shadow: 1px 2px 0 rgba(212, 175, 55, 0.35);
+        }
+
+        .bloque-evento {
+            background: var(--azul-claro);
+            border: 1.5px solid var(--dorado);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .bloque-evento h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--azul-oscuro);
+            text-align: center;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .fila-datos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .dato-item {
+            background: var(--blanco);
+            border-radius: 10px;
+            padding: 10px 6px;
+            border: 1px solid rgba(22, 58, 138, 0.15);
+        }
+
+        .dato-etiqueta {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: var(--azul-rey);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .dato-valor {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+        }
+
+        .video-seccion {
+            margin: 20px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--dorado);
+            background: #000;
+        }
+
+        .video-seccion video {
+            width: 100%;
+            display: block;
+            max-height: 440px;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.4px;
+        }
+
+        .btn-azul {
+            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey));
+            color: var(--dorado-brillo);
+            border: 1.5px solid var(--dorado);
+        }
+
+        .btn-borde {
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+            border: 1.5px solid var(--azul-rey);
+        }
+
+        .cierre-final {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #2f3d5c;
+            margin-bottom: 16px;
+        }
+
+        .banner-esperamos {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey), var(--azul-oscuro));
+            color: var(--dorado-brillo);
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 10px 30px;
+            border-radius: 999px;
+            border: 1.5px solid var(--dorado);
+        }
+
+        @media (max-width: 460px) {
+            .fila-datos {
+                grid-template-columns: 1fr;
+            }
+            .nombre-graduada {
+                font-size: 2.7rem;
+            }
+            .escena-sobre {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-general">
+        <div class="guia-scroll" id="texto-guia">
+            Desliza hacia abajo para abrir el sobre
+        </div>
+
+        <!-- Sobre animado vinculado al scroll -->
+        <section class="escena-sobre" id="escena-sobre" aria-label="Sobre de invitación">
+            <div class="cuerpo-sobre" id="cuerpo-sobre">
+                <div class="solapa-superior" id="solapa-superior">
+                    <div class="solapa-triangulo"></div>
+                    <div class="sello-dorado" id="sello-dorado">AURIX</div>
+                </div>
+
+                <div class="hoja-interior" id="hoja-interior">
+                    <div class="mini-ie">I.E.P. SAN FRANCISCO - CARHUAMAYO</div>
+                    <div class="mini-promo">PROMOCIÓN 2026 - AURIX</div>
+                    <div class="mini-nombre">Solange Espinoza Córdova</div>
+                </div>
+
+                <div class="frente-izquierdo"></div>
+                <div class="frente-derecho"></div>
+                <div class="frente-inferior"></div>
+            </div>
+        </section>
+
+        <!-- Tarjeta completa -->
+        <main class="tarjeta-invitacion" id="tarjeta-invitacion">
+            <div class="etiqueta-ie">Institución Educativa Privada</div>
+            <h1 class="nombre-ie">SAN FRANCISCO</h1>
+            <div class="lugar-ie">CARHUAMAYO</div>
+            <p class="grado-texto">Quinto grado de educación secundaria</p>
+
+            <div class="cinta-promo">PROMOCIÓN 2026 • AURIX</div>
+            <p class="lema-promo">“Avanzamos Unidos Recorriendo Increíbles Experiencias”</p>
+
+            <div class="galeria-fotos">
+                <div class="foto-marco" id="marco-1">
+                    <img src="foto1.jpg" alt="Solange Espinoza Córdova" onerror="document.getElementById('marco-1').style.display='none'">
+                </div>
+                <div class="foto-marco" id="marco-2">
+                    <img src="foto2.jpg" alt="Graduación Promoción 2026" onerror="document.getElementById('marco-2').style.display='none'">
+                </div>
+            </div>
+
+            <h2 class="titulo-inv">Invitación</h2>
+            <p class="familia-texto">Familia Espinoza Córdova</p>
+
+            <p class="parrafada">
+                Los grandes sueños comienzan con pequeños pasos, y hoy es momento de celebrar una meta alcanzada. Con inmensa alegría, tiene el agrado de invitarles a la ceremonia de graduación y fiesta de promoción de su adorada hija:
+            </p>
+
+            <div class="nombre-graduada">Solange Espinoza Córdova</div>
+
+            <section class="bloque-evento">
+                <h3>Ceremonia de Graduación</h3>
+                <div class="fila-datos">
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Fecha</span>
+                        <span class="dato-valor">Miércoles 23 Dic. 2026</span>
+                    </div>
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Hora</span>
+                        <span class="dato-valor">9:00 a. m.</span>
+                    </div>
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Lugar</span>
+                        <span class="dato-valor">Recepciones Amauta</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bloque-evento">
+                <h3>Fiesta de Promoción</h3>
+                <div class="fila-datos">
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Fecha</span>
+                        <span class="dato-valor">Sábado 26 Dic. 2026</span>
+                    </div>
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Hora</span>
+                        <span class="dato-valor">6:00 p. m.</span>
+                    </div>
+                    <div class="dato-item">
+                        <span class="dato-etiqueta">Lugar</span>
+                        <span class="dato-valor">Recepciones Amauta</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="video-seccion" id="seccion-video">
+                <video controls playsinline preload="metadata" onerror="document.getElementById('seccion-video').style.display='none'">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="botones">
+                <!-- Reemplaza con el enlace exacto de Google Maps de Recepciones Amauta en Carhuamayo -->
+                <a class="btn btn-azul" href="https://maps.app.goo.gl/s2gUGhZd3sYjGSXm8" target="_blank" rel="noopener">
+                    Ver ubicación de Recepciones Amauta
+                </a>
+                <a class="btn btn-borde" href="https://wa.me/51995336508?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20graduaci%C3%B3n%20y%20fiesta%20de%20promoci%C3%B3n%20de%20Solange%20Espinoza%20C%C3%B3rdova." target="_blank" rel="noopener">
+                    Confirmar asistencia por WhatsApp
+                </a>
+            </div>
+
+            <p class="cierre-final">
+                Será una inmensa alegría compartir con ustedes la felicidad de culminar esta maravillosa etapa y celebrar el comienzo de nuevos sueños. Compartamos la felicidad de Solange, celebremos sus logros y brindémosle nuestros mejores deseos en el nuevo camino que está por comenzar.
+            </p>
+
+            <div class="banner-esperamos">¡Los esperamos!</div>
+        </main>
+    </div>
+
+    <script>
+        const cuerpoSobre = document.getElementById("cuerpo-sobre");
+        const textoGuia = document.getElementById("texto-guia");
+
+        function actualizarAnimacionScroll() {
+            const scrollY = window.scrollY || window.pageYOffset;
+            // Progreso de 0 a 1 conforme se hace scroll en los primeros 320 px
+            const progreso = Math.min(Math.max(scrollY / 320, 0), 1);
+
+            const anguloSolapa = -(progreso * 165); // Abre la solapa superior hacia atrás
+            const hojaY = -(progreso * 48); // Desliza la hoja interior hacia arriba
+            const escalaSello = 1 - progreso * 0.45;
+            const opacidadSello = 1 - progreso;
+            const opacidadTarjeta = 0.35 + progreso * 0.65;
+            const desplazamientoTarjeta = (1 - progreso) * 28;
+
+            cuerpoSobre.style.setProperty("--angulo-solapa", `${anguloSolapa}deg`);
+            cuerpoSobre.style.setProperty("--hoja-y", `${hojaY}px`);
+            cuerpoSobre.style.setProperty("--escala-sello", escalaSello.toFixed(2));
+            cuerpoSobre.style.setProperty("--opacidad-sello", opacidadSello.toFixed(2));
+            cuerpoSobre.style.setProperty("--opacidad-tarjeta", opacidadTarjeta.toFixed(2));
+            cuerpoSobre.style.setProperty("--desplazamiento-tarjeta", `${desplazamientoTarjeta.toFixed(1)}px`);
+
+            if (progreso >= 0.85) {
+                textoGuia.textContent = "Sobre abierto • Continúa desplazándote para ver todos los detalles";
+            } else {
+                textoGuia.textContent = "Desliza hacia abajo para abrir el sobre";
+            }
+        }
+
+        window.addEventListener("scroll", () => {
+            window.requestAnimationFrame(actualizarAnimacionScroll);
+        }, { passive: true });
+
+        actualizarAnimacionScroll();
+    </script>
+</body>
+</html>
