@@ -9,13 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --azul-oscuro: #0b1d48;
-            --azul-rey: #163a8a;
-            --azul-claro: #e8effc;
+            --azul-oscuro: #081534;
+            --azul-rey: #143682;
+            --azul-medio: #1e49a8;
+            --azul-claro: #edf2fc;
             --dorado: #d4af37;
-            --dorado-brillo: #f6e28a;
+            --dorado-brillo: #fae696;
             --blanco: #ffffff;
-            --texto: #14213d;
+            --texto: #111d38;
         }
 
         * {
@@ -26,69 +27,79 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(180deg, #091636 0%, #15347a 55%, #0c1f4d 100%);
+            background: linear-gradient(180deg, #07122c 0%, #122d6b 50%, #09183b 100%);
             color: var(--texto);
             min-height: 100vh;
-            padding: 28px 14px 60px;
+            padding: 20px 14px 70px;
         }
 
-        .contenedor-general {
-            max-width: 580px;
+        .contenedor {
+            max-width: 540px;
             margin: 0 auto;
         }
 
-        /* Indicador superior de scroll para abrir el sobre */
-        .guia-scroll {
+        .barra-aviso {
             text-align: center;
             color: var(--dorado-brillo);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            margin-bottom: 18px;
-            padding: 10px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.45);
         }
 
-        /* Escena del sobre */
-        .escena-sobre {
+        /* Zona de scroll dedicada para abrir el sobre con fluidez */
+        .pista-sobre {
+            height: 145vh;
             position: relative;
-            width: 100%;
-            height: 330px;
-            margin-bottom: 24px;
-            perspective: 1400px;
         }
 
-        .cuerpo-sobre {
+        .sobre-pegajoso {
+            position: sticky;
+            top: 28px;
+            padding-top: 48px;
+        }
+
+        .sobre {
             position: relative;
             width: 100%;
-            height: 100%;
-            background: linear-gradient(160deg, var(--azul-rey) 0%, var(--azul-oscuro) 100%);
+            height: 290px;
+            perspective: 1500px;
+        }
+
+        /* Fondo del sobre */
+        .sobre-fondo {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, #0c1f4d 0%, #071330 100%);
             border: 2px solid var(--dorado);
             border-radius: 18px;
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
-            overflow: visible;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+            z-index: 1;
         }
 
-        /* Hoja interior que asoma al abrir el sobre */
-        .hoja-interior {
+        /* Carta que sale del sobre hacia arriba */
+        .carta-deslizante {
             position: absolute;
-            left: 6%;
-            right: 6%;
-            top: 26px;
-            height: 250px;
+            left: 5%;
+            right: 5%;
+            top: 24px;
+            height: 235px;
             background: var(--blanco);
-            border: 1.5px solid var(--dorado);
-            border-radius: 12px;
+            border: 2px solid var(--dorado);
+            border-radius: 14px;
             padding: 18px 14px;
             text-align: center;
             z-index: 2;
-            transform: translateY(var(--hoja-y, 0px));
-            transition: transform 0.08s linear;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            transform: translateY(var(--carta-y, 0px)) scale(var(--carta-escala, 0.96));
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            will-change: transform;
         }
 
-        .hoja-interior .mini-ie {
+        .carta-deslizante .c-ie {
             font-family: 'Cinzel', serif;
             font-size: 0.72rem;
             font-weight: 700;
@@ -96,57 +107,95 @@
             letter-spacing: 1px;
         }
 
-        .hoja-interior .mini-promo {
+        .carta-deslizante .c-promo {
             font-family: 'Cinzel', serif;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 800;
-            color: var(--dorado);
+            color: #b58c19;
             margin-top: 4px;
         }
 
-        .hoja-interior .mini-nombre {
+        .carta-deslizante .c-nombre {
             font-family: 'Great Vibes', cursive;
-            font-size: 2.1rem;
+            font-size: 2.3rem;
             color: var(--azul-oscuro);
-            margin-top: 6px;
             line-height: 1.1;
+            margin-top: 10px;
         }
 
-        /* Solapa superior que gira al hacer scroll */
-        .solapa-superior {
+        .carta-deslizante .c-sub {
+            font-size: 0.78rem;
+            color: #46587d;
+            margin-top: 6px;
+        }
+
+        /* Bolsillo frontal del sobre (izquierda, derecha y base) */
+        .bolsillo-izq {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-rey) 100%);
+            clip-path: polygon(0 0, 52% 54%, 0 100%);
+            border-radius: 18px 0 0 18px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .bolsillo-der {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, var(--azul-medio) 0%, var(--azul-rey) 100%);
+            clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+            border-radius: 0 18px 18px 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .bolsillo-base {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, var(--azul-oscuro) 0%, var(--azul-rey) 100%);
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            border-radius: 0 0 18px 18px;
+            border-bottom: 2px solid var(--dorado);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Solapa superior con bisagra arriba */
+        .solapa {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 175px;
+            height: 162px;
             transform-origin: top center;
-            transform: rotateX(var(--angulo-solapa, 0deg));
+            transform: rotateX(var(--solapa-deg, 0deg));
             transform-style: preserve-3d;
-            z-index: 5;
-            transition: transform 0.08s linear;
+            z-index: var(--solapa-z, 5);
+            will-change: transform;
         }
 
-        .solapa-triangulo {
+        .solapa-forma {
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, #1d49ad 0%, var(--azul-oscuro) 100%);
+            background: linear-gradient(180deg, #2556c2 0%, var(--azul-rey) 70%, var(--azul-oscuro) 100%);
             clip-path: polygon(0 0, 100% 0, 50% 100%);
-            border-top: 2px solid var(--dorado);
-            position: relative;
+            border-top: 2px solid var(--dorado-brillo);
+            box-shadow: inset 0 -2px 0 var(--dorado);
         }
 
-        .sello-dorado {
+        .sello {
             position: absolute;
             left: 50%;
-            bottom: 18px;
-            transform: translateX(-50%) scale(var(--escala-sello, 1));
-            opacity: var(--opacidad-sello, 1);
-            width: 58px;
-            height: 58px;
+            bottom: 8px;
+            transform: translateX(-50%) scale(var(--sello-escala, 1));
+            opacity: var(--sello-opacidad, 1);
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, var(--dorado-brillo), var(--dorado) 70%, #9c7a16 100%);
-            border: 2px solid #fff6c2;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            background: radial-gradient(circle at 30% 30%, var(--dorado-brillo), var(--dorado) 70%, #8f6d10 100%);
+            border: 2px solid #fff8d6;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -154,63 +203,30 @@
             font-weight: 800;
             font-size: 0.72rem;
             color: var(--azul-oscuro);
-            letter-spacing: 0.5px;
-            z-index: 6;
             pointer-events: none;
         }
 
-        /* Frentes inferiores del sobre */
-        .frente-izquierdo {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #14357d 0%, #0d2254 100%);
-            clip-path: polygon(0 0, 54% 52%, 0 100%);
-            border-radius: 18px 0 0 18px;
-            z-index: 3;
-        }
-
-        .frente-derecho {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(225deg, #14357d 0%, #0d2254 100%);
-            clip-path: polygon(100% 0, 46% 52%, 100% 100%);
-            border-radius: 0 18px 18px 0;
-            z-index: 3;
-        }
-
-        .frente-inferior {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, var(--azul-oscuro) 0%, #194199 100%);
-            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
-            border-radius: 0 0 18px 18px;
-            border-bottom: 2px solid var(--dorado);
-            z-index: 4;
-        }
-
-        /* Tarjeta principal desplegada */
-        .tarjeta-invitacion {
+        /* Tarjeta completa debajo del sobre */
+        .tarjeta {
             background: var(--blanco);
-            border-radius: 22px;
             border: 3px solid var(--dorado);
-            padding: 32px 22px;
+            border-radius: 22px;
+            padding: 30px 20px;
             text-align: center;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
-            opacity: var(--opacidad-tarjeta, 0.35);
-            transform: translateY(var(--desplazamiento-tarjeta, 28px));
-            transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+            margin-top: 12px;
         }
 
-        .etiqueta-ie {
+        .etiqueta {
             font-family: 'Cinzel', serif;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
+            font-weight: 700;
             letter-spacing: 2px;
             color: var(--azul-rey);
-            font-weight: 700;
             text-transform: uppercase;
         }
 
-        .nombre-ie {
+        .colegio {
             font-family: 'Cinzel', serif;
             font-size: 1.4rem;
             font-weight: 800;
@@ -218,50 +234,50 @@
             margin-top: 4px;
         }
 
-        .lugar-ie {
+        .ciudad {
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--azul-rey);
             letter-spacing: 1.5px;
             margin-bottom: 6px;
         }
 
-        .grado-texto {
+        .grado {
             font-size: 0.9rem;
-            color: #364566;
+            color: #3a4b6e;
             margin-bottom: 14px;
         }
 
-        .cinta-promo {
+        .pill-promo {
             display: inline-block;
-            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey), var(--azul-oscuro));
+            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey));
             color: var(--dorado-brillo);
             font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 1.5px;
-            padding: 8px 22px;
+            font-size: 0.88rem;
+            letter-spacing: 1.4px;
+            padding: 8px 20px;
             border-radius: 999px;
             border: 1.5px solid var(--dorado);
             margin-bottom: 8px;
         }
 
-        .lema-promo {
-            font-size: 0.86rem;
+        .lema {
+            font-size: 0.85rem;
             font-style: italic;
-            color: var(--azul-rey);
             font-weight: 600;
+            color: var(--azul-rey);
             margin-bottom: 20px;
         }
 
-        .galeria-fotos {
+        .fotos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
             margin-bottom: 22px;
         }
 
-        .foto-marco {
+        .foto-caja {
             border-radius: 14px;
             overflow: hidden;
             border: 2px solid var(--dorado);
@@ -269,7 +285,7 @@
             aspect-ratio: 3 / 4;
         }
 
-        .foto-marco img {
+        .foto-caja img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -283,88 +299,80 @@
             line-height: 1.1;
         }
 
-        .familia-texto {
+        .familia {
             font-weight: 700;
             font-size: 1.05rem;
             color: var(--azul-oscuro);
             margin: 6px 0 10px;
         }
 
-        .parrafada {
+        .texto {
             font-size: 0.92rem;
             line-height: 1.65;
-            color: #2f3d5c;
-            max-width: 470px;
-            margin: 0 auto 14px;
+            color: #2a3958;
+            margin-bottom: 14px;
         }
 
-        .nombre-graduada {
+        .graduada {
             font-family: 'Great Vibes', cursive;
-            font-size: 3.3rem;
+            font-size: 3.1rem;
             color: var(--azul-oscuro);
-            line-height: 1.1;
-            margin: 8px 0 22px;
-            text-shadow: 1px 2px 0 rgba(212, 175, 55, 0.35);
+            line-height: 1.12;
+            margin: 10px 0 22px;
         }
 
-        .bloque-evento {
+        .caja-programa {
             background: var(--azul-claro);
             border: 1.5px solid var(--dorado);
             border-radius: 16px;
-            padding: 16px;
+            padding: 14px;
             margin-bottom: 16px;
-            text-align: left;
         }
 
-        .bloque-evento h3 {
+        .caja-programa h3 {
             font-family: 'Cinzel', serif;
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--azul-oscuro);
-            text-align: center;
-            margin-bottom: 12px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+            margin-bottom: 10px;
         }
 
-        .fila-datos {
+        .tres-columnas {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            text-align: center;
         }
 
-        .dato-item {
+        .celda {
             background: var(--blanco);
             border-radius: 10px;
             padding: 10px 6px;
-            border: 1px solid rgba(22, 58, 138, 0.15);
+            border: 1px solid rgba(20, 54, 130, 0.16);
         }
 
-        .dato-etiqueta {
+        .celda span {
             display: block;
             font-size: 0.68rem;
+            font-weight: 700;
             text-transform: uppercase;
             color: var(--azul-rey);
-            font-weight: 700;
             margin-bottom: 3px;
         }
 
-        .dato-valor {
+        .celda strong {
             display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
+            font-size: 0.85rem;
             color: var(--azul-oscuro);
         }
 
-        .video-seccion {
-            margin: 20px 0;
+        .video-box {
+            margin: 18px 0;
             border-radius: 16px;
             overflow: hidden;
             border: 2px solid var(--dorado);
             background: #000;
         }
 
-        .video-seccion video {
+        .video-box video {
             width: 100%;
             display: block;
             max-height: 440px;
@@ -374,7 +382,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin: 20px 0;
+            margin: 18px 0;
         }
 
         .btn {
@@ -384,202 +392,203 @@
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.88rem;
-            letter-spacing: 0.4px;
         }
 
-        .btn-azul {
+        .btn-principal {
             background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey));
             color: var(--dorado-brillo);
             border: 1.5px solid var(--dorado);
         }
 
-        .btn-borde {
+        .btn-secundario {
             background: var(--blanco);
             color: var(--azul-oscuro);
             border: 1.5px solid var(--azul-rey);
         }
 
-        .cierre-final {
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: #2f3d5c;
-            margin-bottom: 16px;
-        }
-
-        .banner-esperamos {
+        .cierre-badge {
             display: inline-block;
-            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey), var(--azul-oscuro));
+            background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-rey));
             color: var(--dorado-brillo);
             font-family: 'Cinzel', serif;
             font-weight: 800;
-            font-size: 1rem;
-            padding: 10px 30px;
+            padding: 10px 28px;
             border-radius: 999px;
             border: 1.5px solid var(--dorado);
+            margin-top: 6px;
         }
 
-        @media (max-width: 460px) {
-            .fila-datos {
+        @media (max-width: 450px) {
+            .tres-columnas {
                 grid-template-columns: 1fr;
             }
-            .nombre-graduada {
-                font-size: 2.7rem;
+            .graduada {
+                font-size: 2.6rem;
             }
-            .escena-sobre {
-                height: 300px;
+            .sobre {
+                height: 265px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="contenedor-general">
-        <div class="guia-scroll" id="texto-guia">
+    <div class="contenedor">
+        <div class="barra-aviso" id="aviso-scroll">
             Desliza hacia abajo para abrir el sobre
         </div>
 
-        <!-- Sobre animado vinculado al scroll -->
-        <section class="escena-sobre" id="escena-sobre" aria-label="Sobre de invitación">
-            <div class="cuerpo-sobre" id="cuerpo-sobre">
-                <div class="solapa-superior" id="solapa-superior">
-                    <div class="solapa-triangulo"></div>
-                    <div class="sello-dorado" id="sello-dorado">AURIX</div>
-                </div>
+        <div class="pista-sobre" id="pista-sobre">
+            <div class="sobre-pegajoso">
+                <div class="sobre" id="sobre">
+                    <div class="sobre-fondo"></div>
 
-                <div class="hoja-interior" id="hoja-interior">
-                    <div class="mini-ie">I.E.P. SAN FRANCISCO - CARHUAMAYO</div>
-                    <div class="mini-promo">PROMOCIÓN 2026 - AURIX</div>
-                    <div class="mini-nombre">Solange Espinoza Córdova</div>
-                </div>
+                    <div class="carta-deslizante" id="carta-deslizante">
+                        <div class="c-ie">I.E.P. SAN FRANCISCO - CARHUAMAYO</div>
+                        <div class="c-promo">PROMOCIÓN 2026 • AURIX</div>
+                        <div class="c-nombre">Solange Espinoza Córdova</div>
+                        <div class="c-sub">Ceremonia y Fiesta de Promoción</div>
+                    </div>
 
-                <div class="frente-izquierdo"></div>
-                <div class="frente-derecho"></div>
-                <div class="frente-inferior"></div>
+                    <div class="bolsillo-izq"></div>
+                    <div class="bolsillo-der"></div>
+                    <div class="bolsillo-base"></div>
+
+                    <div class="solapa" id="solapa">
+                        <div class="solapa-forma"></div>
+                        <div class="sello" id="sello">AURIX</div>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Tarjeta completa -->
-        <main class="tarjeta-invitacion" id="tarjeta-invitacion">
-            <div class="etiqueta-ie">Institución Educativa Privada</div>
-            <h1 class="nombre-ie">SAN FRANCISCO</h1>
-            <div class="lugar-ie">CARHUAMAYO</div>
-            <p class="grado-texto">Quinto grado de educación secundaria</p>
+        <main class="tarjeta">
+            <div class="etiqueta">Institución Educativa Privada</div>
+            <h1 class="colegio">SAN FRANCISCO</h1>
+            <div class="ciudad">CARHUAMAYO</div>
+            <p class="grado">Quinto grado de educación secundaria</p>
 
-            <div class="cinta-promo">PROMOCIÓN 2026 • AURIX</div>
-            <p class="lema-promo">“Avanzamos Unidos Recorriendo Increíbles Experiencias”</p>
+            <div class="pill-promo">PROMOCIÓN 2026 • AURIX</div>
+            <p class="lema">“Avanzamos Unidos Recorriendo Increíbles Experiencias”</p>
 
-            <div class="galeria-fotos">
-                <div class="foto-marco" id="marco-1">
-                    <img src="foto1.jpg" alt="Solange Espinoza Córdova" onerror="document.getElementById('marco-1').style.display='none'">
+            <div class="fotos">
+                <div class="foto-caja" id="f1">
+                    <img src="foto1.jpg" alt="Solange Espinoza Córdova" onerror="document.getElementById('f1').style.display='none'">
                 </div>
-                <div class="foto-marco" id="marco-2">
-                    <img src="foto2.jpg" alt="Graduación Promoción 2026" onerror="document.getElementById('marco-2').style.display='none'">
+                <div class="foto-caja" id="f2">
+                    <img src="foto2.jpg" alt="Promoción 2026 AURIX" onerror="document.getElementById('f2').style.display='none'">
                 </div>
             </div>
 
             <h2 class="titulo-inv">Invitación</h2>
-            <p class="familia-texto">Familia Espinoza Córdova</p>
+            <p class="familia">Familia Espinoza Córdova</p>
 
-            <p class="parrafada">
+            <p class="texto">
                 Los grandes sueños comienzan con pequeños pasos, y hoy es momento de celebrar una meta alcanzada. Con inmensa alegría, tiene el agrado de invitarles a la ceremonia de graduación y fiesta de promoción de su adorada hija:
             </p>
 
-            <div class="nombre-graduada">Solange Espinoza Córdova</div>
+            <div class="graduada">Solange Espinoza Córdova</div>
 
-            <section class="bloque-evento">
+            <section class="caja-programa">
                 <h3>Ceremonia de Graduación</h3>
-                <div class="fila-datos">
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Fecha</span>
-                        <span class="dato-valor">Miércoles 23 Dic. 2026</span>
+                <div class="tres-columnas">
+                    <div class="celda">
+                        <span>Fecha</span>
+                        <strong>Miércoles 23 Dic. 2026</strong>
                     </div>
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Hora</span>
-                        <span class="dato-valor">9:00 a. m.</span>
+                    <div class="celda">
+                        <span>Hora</span>
+                        <strong>9:00 a. m.</strong>
                     </div>
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Lugar</span>
-                        <span class="dato-valor">Recepciones Amauta</span>
+                    <div class="celda">
+                        <span>Lugar</span>
+                        <strong>Recepciones Amauta</strong>
                     </div>
                 </div>
             </section>
 
-            <section class="bloque-evento">
+            <section class="caja-programa">
                 <h3>Fiesta de Promoción</h3>
-                <div class="fila-datos">
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Fecha</span>
-                        <span class="dato-valor">Sábado 26 Dic. 2026</span>
+                <div class="tres-columnas">
+                    <div class="celda">
+                        <span>Fecha</span>
+                        <strong>Sábado 26 Dic. 2026</strong>
                     </div>
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Hora</span>
-                        <span class="dato-valor">6:00 p. m.</span>
+                    <div class="celda">
+                        <span>Hora</span>
+                        <strong>6:00 p. m.</strong>
                     </div>
-                    <div class="dato-item">
-                        <span class="dato-etiqueta">Lugar</span>
-                        <span class="dato-valor">Recepciones Amauta</span>
+                    <div class="celda">
+                        <span>Lugar</span>
+                        <strong>Recepciones Amauta</strong>
                     </div>
                 </div>
             </section>
 
-            <div class="video-seccion" id="seccion-video">
-                <video controls playsinline preload="metadata" onerror="document.getElementById('seccion-video').style.display='none'">
+            <div class="video-box" id="caja-video">
+                <video controls playsinline preload="metadata" onerror="document.getElementById('caja-video').style.display='none'">
                     <source src="video.mp4" type="video/mp4">
                 </video>
             </div>
 
             <div class="botones">
-                <!-- Reemplaza con el enlace exacto de Google Maps de Recepciones Amauta en Carhuamayo -->
-                <a class="btn btn-azul" href="https://maps.app.goo.gl/s2gUGhZd3sYjGSXm8" target="_blank" rel="noopener">
+                <a class="btn btn-principal" href="https://www.google.com/maps/search/?api=1&query=Recepciones+Amauta+Carhuamayo" target="_blank" rel="noopener">
                     Ver ubicación de Recepciones Amauta
                 </a>
-                <a class="btn btn-borde" href="https://wa.me/51995336508?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20graduaci%C3%B3n%20y%20fiesta%20de%20promoci%C3%B3n%20de%20Solange%20Espinoza%20C%C3%B3rdova." target="_blank" rel="noopener">
+                <a class="btn btn-secundario" href="https://wa.me/51999999999?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20graduaci%C3%B3n%20y%20fiesta%20de%20promoci%C3%B3n%20de%20Solange%20Espinoza%20C%C3%B3rdova." target="_blank" rel="noopener">
                     Confirmar asistencia por WhatsApp
                 </a>
             </div>
 
-            <p class="cierre-final">
-                Será una inmensa alegría compartir con ustedes la felicidad de culminar esta maravillosa etapa y celebrar el comienzo de nuevos sueños. Compartamos la felicidad de Solange, celebremos sus logros y brindémosle nuestros mejores deseos en el nuevo camino que está por comenzar.
+            <p class="texto">
+                Será una inmensa alegría compartir con ustedes la felicidad de culminar esta maravillosa etapa y celebrar el comienzo de nuevos sueños.
             </p>
 
-            <div class="banner-esperamos">¡Los esperamos!</div>
+            <div class="cierre-badge">¡Los esperamos!</div>
         </main>
     </div>
 
     <script>
-        const cuerpoSobre = document.getElementById("cuerpo-sobre");
-        const textoGuia = document.getElementById("texto-guia");
+        const pista = document.getElementById("pista-sobre");
+        const sobre = document.getElementById("sobre");
+        const aviso = document.getElementById("aviso-scroll");
 
-        function actualizarAnimacionScroll() {
-            const scrollY = window.scrollY || window.pageYOffset;
-            // Progreso de 0 a 1 conforme se hace scroll en los primeros 320 px
-            const progreso = Math.min(Math.max(scrollY / 320, 0), 1);
+        function animarSobre() {
+            const rect = pista.getBoundingClientRect();
+            const recorridoTotal = Math.max(pista.offsetHeight - window.innerHeight * 0.55, 1);
+            const avanzado = Math.min(Math.max(-rect.top, 0), recorridoTotal);
+            const p = avanzado / recorridoTotal; // 0 al inicio -> 1 al abrir completamente
 
-            const anguloSolapa = -(progreso * 165); // Abre la solapa superior hacia atrás
-            const hojaY = -(progreso * 48); // Desliza la hoja interior hacia arriba
-            const escalaSello = 1 - progreso * 0.45;
-            const opacidadSello = 1 - progreso;
-            const opacidadTarjeta = 0.35 + progreso * 0.65;
-            const desplazamientoTarjeta = (1 - progreso) * 28;
+            // Fase 1 (0 a 0.55): abre la solapa y desvanece el sello
+            const faseSolapa = Math.min(p / 0.55, 1);
+            const angulo = -(faseSolapa * 170);
+            const selloOpacidad = Math.max(1 - faseSolapa * 1.4, 0);
+            const selloEscala = 1 - faseSolapa * 0.4;
+            const solapaZ = faseSolapa > 0.52 ? 1 : 5;
 
-            cuerpoSobre.style.setProperty("--angulo-solapa", `${anguloSolapa}deg`);
-            cuerpoSobre.style.setProperty("--hoja-y", `${hojaY}px`);
-            cuerpoSobre.style.setProperty("--escala-sello", escalaSello.toFixed(2));
-            cuerpoSobre.style.setProperty("--opacidad-sello", opacidadSello.toFixed(2));
-            cuerpoSobre.style.setProperty("--opacidad-tarjeta", opacidadTarjeta.toFixed(2));
-            cuerpoSobre.style.setProperty("--desplazamiento-tarjeta", `${desplazamientoTarjeta.toFixed(1)}px`);
+            // Fase 2 (0.35 a 1): desliza la carta hacia arriba por encima del bolsillo
+            const faseCarta = Math.min(Math.max((p - 0.35) / 0.65, 0), 1);
+            const cartaY = -(faseCarta * 115);
+            const cartaEscala = 0.96 + faseCarta * 0.04;
 
-            if (progreso >= 0.85) {
-                textoGuia.textContent = "Sobre abierto • Continúa desplazándote para ver todos los detalles";
+            sobre.style.setProperty("--solapa-deg", `${angulo.toFixed(1)}deg`);
+            sobre.style.setProperty("--solapa-z", solapaZ);
+            sobre.style.setProperty("--sello-opacidad", selloOpacidad.toFixed(2));
+            sobre.style.setProperty("--sello-escala", selloEscala.toFixed(2));
+            sobre.style.setProperty("--carta-y", `${cartaY.toFixed(1)}px`);
+            sobre.style.setProperty("--carta-escala", cartaEscala.toFixed(3));
+
+            if (p >= 0.9) {
+                aviso.textContent = "Sobre abierto • Sigue deslizando para ver toda la invitación";
             } else {
-                textoGuia.textContent = "Desliza hacia abajo para abrir el sobre";
+                aviso.textContent = "Desliza hacia abajo para abrir el sobre";
             }
         }
 
         window.addEventListener("scroll", () => {
-            window.requestAnimationFrame(actualizarAnimacionScroll);
+            requestAnimationFrame(animarSobre);
         }, { passive: true });
 
-        actualizarAnimacionScroll();
+        animarSobre();
     </script>
 </body>
 </html>
